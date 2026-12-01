@@ -319,9 +319,22 @@ async function lq(nm){const n=SUR.findIndex(s=>s[0]==nm)+1;if(!n||(TXT[nm]&&TXT[
 function rdf(){return S.ld==S.surah?'<p class="mute" style="text-align:center">جارٍ تحميل السورة…</p>':'<p class="mute" style="text-align:center">تعذّر تحميل السورة، تأكد من الاتصال<br><button class="btn" style="margin-top:10px" onclick="lq(\''+S.surah+'\')">إعادة المحاولة</button></p>'}
 try{fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(j=>{j.data.forEach(s=>{SUR[s.number-1][1]=s.revelationType=='Meccan'?'مكية':'مدنية'});if(S.tab=='quran'&&!S.surah)go()}).catch(()=>{})}catch(e){}
 tick=function(){clearInterval(timer);timer=setInterval(()=>{const c=$('#cd');if(c)c.textContent=cd()[1];chk()},1000)};
-const _go=go;go=function(){upPR();_go();hl()};
-upPR();
+const _prevGo = typeof go === 'function' ? go : null;
+go = function () {
+  try {
+    if (typeof upPR === 'function') upPR();
+    if (_prevGo) _prevGo();
+    if (typeof hl === 'function') hl();
+  } catch (err) {
+    console.error('go() error:', err);
+  }
+};
 
+try {
+  if (typeof upPR === 'function') upPR();
+} catch (err) {
+  console.error('upPR() error:', err);
+}
 const _gp=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','اللهم صل على محمد'];S.tp=null;S.tt=33;
 function hd(t){return'<div class="top"><button class="ic" onclick="S.tp=null;S.anim=1;go()">→</button><h1 style="font-size:20px">'+t+'</h1><span style="width:40px"></span></div>'}
 function mc(k,e,t,u,bg){return'<div class="mc wl" onclick="S.tp=\''+k+'\';S.anim=1;go();scrollTo(0,0)" style="background:'+bg+'"><span style="font-size:38px">'+e+'</span><div style="flex:1"><b style="font-size:18px">'+t+'</b><div style="opacity:.85;font-size:13px;margin-top:3px">'+u+'</div></div><span style="font-size:22px;opacity:.8">‹</span></div>'}
