@@ -95,7 +95,24 @@ nav .on{position:relative}nav .on::after{content:"";position:absolute;top:-7px;l
 .card.dn{opacity:.55}.card.dn::after{content:'';}
 .tst{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;margin:0 auto;width:fit-content;max-width:90%;z-index:60;background:linear-gradient(135deg,#2E5A44,#12281f);color:#fff;border:1px solid #C5A059;border-radius:16px;padding:12px 18px;box-shadow:0 8px 24px #0005;animation:up .5s both}
 .sel{width:100%;padding:12px;border-radius:12px;border:1.5px solid #c5a05966;background:#fffc;color:inherit;font:inherit;margin-bottom:8px}
-.ic.bkb{width:auto;height:44px;border-radius:22px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-size:24px;font-weight:700;line-height:1;background:linear-gradient(135deg,#2E5A44,#1d3d2e);color:#fff;box-shadow:0 4px 12px #2e5a4455}.ic.bkb small{font-size:15px;font-weight:700}.ic.bkb:active{transform:scale(.94)}
+.ic.bkb{width:auto;height:44px;border-radius:22px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-size:24px;font-weight:700;line-height:1;background:linear-gradient(135deg,#2E5A44,#1d3d2e);color:#fff;box-shadow:0 4px 12px #2e5a4455}.ic.bkb small{font-size:15px;font-weight:700}.ic.bkb:active{transform:scale(.94)} @media (min-width: 768px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+
+  .mvw > div,
+  .nbar {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s);
