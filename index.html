@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رفيق القرآن</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
@@ -570,8 +570,8 @@ const _hl=hl;hl=function(sc){if(S.reciter==KM){document.querySelectorAll('.verse
 AU.onended=()=>{if(S.reciter==KM){if(S.rep)plk();else{S.play=false;S.pos=0;go()}return}const c=SUR[S.pn-1][2];if(S.rep)pl(S.ay);else if(S.ay+1<c)pl(S.ay+1);else{S.play=false;S.ay=0;S.pos=0;go()}};
 AU.ontimeupdate=()=>{if(!S.pn)return;S.pos=Math.min(100,S.reciter==KM?(AU.duration?AU.currentTime/AU.duration*100:0):(S.ay+(AU.duration?AU.currentTime/AU.duration:0))/SUR[S.pn-1][2]*100);document.querySelectorAll('.pb').forEach(x=>x.style.width=S.pos+'%')};
 function tst(m){const d=document.createElement('div');d.className='tst';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}
-function ntf(t,b){try{if(window.Notification&&Notification.permission=='granted')new Notification(t,{body:b,tag:'rq'+t})}catch(e){}tst(t+' — '+b)}
-function nreq(){try{Notification.requestPermission().then(()=>go())}catch(e){tst('المتصفح لا يدعم الإشعارات')}}
+async function ntf(t,b){const LN=window.Capacitor?.Plugins?.LocalNotifications;if(LN){try{await LN.schedule({notifications:[{title:t,body:b,id:Math.floor(Math.random()*100000)}]});return;}catch(e){}}try{if(window.Notification&&Notification.permission=='granted')new Notification(t,{body:b,tag:'rq'+t})}catch(e){tst(t+' - '+b)}}
+async function nreq(){const LN=window.Capacitor?.Plugins?.LocalNotifications;if(LN){try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();if(p.display==='granted'){await LN.schedule({notifications:[{title:"رفيق القرآن",body:"حان الآن موعد أذكار الصباح ووردك اليومي",id:1,schedule:{every:"day",on:{hour:8,minute:0}}},{title:"رفيق القرآن",body:"لا تنس أذكار المساء وقراءة وردك من القرآن الكريم",id:2,schedule:{every:"day",on:{hour:17,minute:0}}}]});tst("تم تفعيل الإشعارات بنجاح ✅");go();return;}}catch(e){}}try{Notification.requestPermission().then(()=>go())}catch(e){tst('المتصفح لا يدعم الإشعارات')}}
 function slw(){let l=0;try{l=+localStorage.getItem('sk_ln')||0}catch(e){}const n=Date.now();if(!l){try{localStorage.setItem('sk_ln',n)}catch(e){}return}if(n-l>=18e6){try{localStorage.setItem('sk_ln',n)}catch(e){}ntf('رفيق القرآن','صلِّ على النبي ﷺ')}}
 const _chk=chk;chk=function(){_chk();slw()};
 
