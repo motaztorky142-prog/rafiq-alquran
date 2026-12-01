@@ -666,35 +666,5 @@ function fbc(t){const a=document.createElement('textarea');a.value=t;a.setAttrib
 function cpt(t){try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(()=>{if(!fbc(t))throw 0})}catch(e){}return fbc(t)?Promise.resolve():Promise.reject()}
 ld();
 go();tick();
-</script><script>
-document.addEventListener('DOMContentLoaded', async () => {
-  try {
-    const LN = window.Capacitor?.Plugins?.LocalNotifications;
-    if (LN) {
-      let perm = await LN.checkPermissions();
-      if (perm.display !== 'granted') {
-        perm = await LN.requestPermissions();
-      }
-      if (perm.display === 'granted') {
-        await LN.schedule({
-          notifications: [
-            {
-              title: "رفيق القرآن",
-              body: "حان الآن موعد أذكار الصباح والمساء ووردك اليومي",
-              id: 1,
-              schedule: { every: "day", on: { hour: 8, minute: 0 } }
-            },
-            {
-              title: "رفيق القرآن",
-              body: "لا تنسَ أذكار المساء وقراءة وردك من القرآن الكريم",
-              id: 2,
-              schedule: { every: "day", on: { hour: 17, minute: 0 } }
-            }
-          ]
-        });
-      }
-    }
-  } catch (e) { console.log(e); }
-});
 </script>
 </body></html>
