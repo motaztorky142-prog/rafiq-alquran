@@ -564,7 +564,7 @@ ia('سليمان عليه السلام',['الأنبياء','✝️','عيسى �
 ['الرفع','﴿وَمَكَرُوا وَمَكَرَ اللَّهُ وَاللَّهُ خَيْرُ الْمَاكِرِينَ﴾. ﴿وَمَا قَتَلُوهُ وَمَا صَلَبُوهُ وَلَٰكِن شُبِّهَ لَهُمْ﴾، ﴿بَل رَّفَعَهُ اللَّهُ إِلَيْهِ﴾. وثبت في الصحيحين نزوله في آخر الزمان. وبشّر قومه بنبي بعده: ﴿وَمُبَشِّرًا بِرَسُولٍ يَأْتِي مِن بَعْدِي اسْمُهُ أَحْمَدُ﴾.']]]);
 REC.push('عبدالله كامل');const KM='عبدالله كامل';let kmV=null;
 async function kms(){if(kmV)return kmV;const j=await(await fetch('https://mp3quran.net/api/v3/reciters?language=ar')).json(),r=j.reciters.find(x=>x.name.replace(/\s/g,'').includes('عبداللهكامل')),m=r&&(r.moshaf.find(x=>x.surah_total>=114)||r.moshaf[0]);if(!m)throw 0;kmV=m.server.endsWith('/')?m.server:m.server+'/';return kmV}
-async function plk(){const n=cur();S.pn=n;S.ay=0;S.rc=0;S.perr='';S.lr=[SUR[n-1][0],1];try{AU.src=(await kms())+p3(n)+'.mp3';AU.play().catch(()=>{})}catch(e){S.perr='تعذّر تحميل صوت الشيخ عبدالله كامل، تأكد من الاتصال';S.play=false;go()}}
+async function plk(){const n=cur();S.pn=n;S.ay=0;S.rc=0;S.perr='';S.lr=[SUR[n-1],1];try{AU.preload='auto';AU.src=(await kms())+p3(n)+'.mp3';AU.onstalled=()=>{setTimeout(()=>AU.play().catch(()=>{}),1500)};AU.onerror=()=>{setTimeout(()=>{const t=AU.currentTime;AU.load();AU.currentTime=t;AU.play().catch(()=>{})},2000)};AU.play().catch(()=>{});}catch(e){}}
 const _pl=pl;pl=function(i){return S.reciter==KM?plk():_pl(i)};
 const _hl=hl;hl=function(sc){if(S.reciter==KM){document.querySelectorAll('.verse.hl').forEach(e=>e.classList.remove('hl'));return}_hl(sc)};
 AU.onended=()=>{if(S.reciter==KM){if(S.rep)plk();else{S.play=false;S.pos=0;go()}return}const c=SUR[S.pn-1][2];if(S.rep)pl(S.ay);else if(S.ay+1<c)pl(S.ay+1);else{S.play=false;S.ay=0;S.pos=0;go()}};
